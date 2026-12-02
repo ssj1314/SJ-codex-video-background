@@ -1,0 +1,72 @@
+{
+  "id": "codex-video-background",
+  "name": "视频背景",
+  "version": "1.0.9",
+  "description": "从设置中选择本地视频，在 Codex 主对话区域背景循环播放并调节透明度",
+  "engines": {
+    "codexpp": 1
+  },
+  "renderer": [
+    "renderer.js"
+  ],
+  "permissions": {
+    "routes": []
+  },
+  "config": {
+    "videoPath": {
+      "type": "string",
+      "format": "file",
+      "title": "视频",
+      "description": "本机视频文件，支持 MP4、MOV、WebM、M4V、MKV、AVI。",
+      "extensions": [
+        "mp4",
+        "mov",
+        "webm",
+        "m4v",
+        "mkv",
+        "avi"
+      ],
+      "default": ""
+    },
+    "opacity": {
+      "type": "number",
+      "title": "透明度（%）",
+      "description": "数值越大，视频背景越明显。",
+      "min": 1,
+      "max": 100,
+      "default": 24
+    },
+    "loop": {
+      "type": "boolean",
+      "title": "循环播放",
+      "default": true
+    },
+    "fitMode": {
+      "type": "select",
+      "title": "背景适配方式",
+      "description": "视频和窗口比例不一致时如何显示。",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "填充"
+        },
+        {
+          "value": "contain",
+          "label": "适应"
+        },
+        {
+          "value": "fill",
+          "label": "拉伸"
+        },
+        {
+          "value": "none",
+          "label": "居中"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "script": "backend/main.mjs"
+  }
+}
